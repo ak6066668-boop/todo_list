@@ -4,31 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Список дел</title>
+  <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Список дел</h1>
+    <header class="page-header">
+      <h1>Список дел</h1>
+    </header>
+    <p id="app-error" role="alert"></p>
 
-    <form id="create-list-form">
-      <label for="list-name">Название списка</label>
-      <input id="list-name" name="listName" type="text" required>
-      <button type="submit">Создать список</button>
-    </form>
-	<section aria-labelledby="lists-heading">
-  <h2 id="lists-heading">Мои списки</h2>
+    <div class="workspace">
+      <section class="panel lists-panel" aria-labelledby="lists-heading">
+        <h2 id="lists-heading">Мои списки</h2>
+        <fieldset class="list-picker">
+          <legend>Текущий список</legend>
+          <div id="list-choices"></div>
+          <div id="empty-list" class="empty-list-field">Списков ещё нет</div>
+        </fieldset>
+        <template id="item-actions">
+          <div class="item-actions">
+            <button type="button" class="icon-action" title="Редактировать" data-edit>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-action icon-action-delete" title="Удалить" data-delete>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+              </svg>
+            </button>
+          </div>
+        </template>
 
-  <label for="selected-list">Выбери список</label>
-  <select id="selected-list"></select>
+        <form id="create-list-form">
+          <label for="list-name">Новый список</label>
+          <input id="list-name" name="listName" type="text" placeholder="Например, Дом" required>
+          <button type="submit">Создать список</button>
+        </form>
+      </section>
 
-  <form id="create-task-form" hidden>
-    <label for="task-name">Название задачи</label>
-    <input id="task-name" type="text" required>
-    <button type="submit">Добавить задачу</button>
-  </form>
-
-  <ul id="tasks"></ul>
-</section>
+      <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+        <div class="tasks-header">
+          <h2 id="tasks-heading">Задачи</h2>
+          <p id="task-progress" aria-live="polite"></p>
+        </div>
+        <form id="create-task-form" hidden>
+          <label for="task-name">Новая задача</label>
+          <div class="task-entry">
+            <input id="task-name" type="text" placeholder="Что нужно сделать?" required>
+            <button type="submit">Добавить задачу</button>
+          </div>
+        </form>
+        <p id="task-empty" class="empty-state">Создайте список, чтобы добавить задачи.</p>
+        <ul id="tasks"></ul>
+      </section>
+    </div>
+    <dialog id="rename-dialog" class="app-dialog" aria-labelledby="rename-heading">
+      <form id="rename-form">
+        <h2 id="rename-heading">Редактирование</h2>
+        <label for="rename-name">Новое название</label>
+        <input id="rename-name" type="text" required autofocus>
+        <p id="rename-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="rename-cancel" class="secondary-button" type="button">Отмена</button>
+          <button type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" class="app-dialog" aria-labelledby="delete-heading" aria-describedby="delete-description">
+      <form id="delete-form">
+        <h2 id="delete-heading">Удалить список?</h2>
+        <p id="delete-description"></p>
+        <p id="delete-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="delete-cancel" class="secondary-button" type="button" autofocus>Отмена</button>
+          <button id="delete-submit" class="confirm-delete" type="submit">Удалить список</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>
