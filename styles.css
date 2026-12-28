@@ -217,3 +217,78 @@ input:checked ~ .task-status { background: #e6f0e7; color: #285643; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .form-error { color: #9c3931; }
 .form-error:not(:empty) { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  main { padding: 28px clamp(12px, 4vw, 24px) 36px; }
+
+  .page-header {
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+  }
+
+  h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); }
+  h2 { font-size: 1.65rem; }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .panel { padding: clamp(14px, 4vw, 22px); }
+  .lists-panel h2, .tasks-header { margin-bottom: 16px; }
+  .tasks-panel { min-height: 0; }
+}
+
+@media (max-width: 760px), (any-pointer: coarse) {
+  .item-actions { gap: 4px; }
+  .icon-action {
+    width: 44px;
+    min-height: 44px;
+  }
+  .icon-action svg { width: 18px; height: 18px; }
+
+  #list-choices label {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  #tasks label { min-height: 44px; }
+}
+
+@media (max-width: 540px) {
+  .tasks-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  #task-progress { white-space: normal; }
+  .task-entry { flex-direction: column; }
+
+  #tasks li { gap: 8px; }
+  #tasks label {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+
+  .task-status {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .app-dialog {
+    padding: 18px;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+  }
+
+  .dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dialog-actions button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
